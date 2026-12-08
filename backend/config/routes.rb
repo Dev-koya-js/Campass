@@ -6,5 +6,7 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
 
   resources :users, only: :create
+  resource :session, only: :create
   get "confirmation", to: "confirmations#show", as: :confirmation
+  get "me", to: "sessions#show"
 end
