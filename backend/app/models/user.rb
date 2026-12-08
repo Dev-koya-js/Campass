@@ -15,8 +15,13 @@ class User < ApplicationRecord
   ].freeze
 
   CONFIRMATION_PERIOD = 24.hours
+  LOGIN_PERIOD = 7.days
 
   has_secure_password
+
+  generates_token_for :login, expires_in: LOGIN_PERIOD do
+    password_digest&.last(10)
+  end
 
   before_validation :normalize_identity
 
@@ -58,10 +63,28 @@ class User < ApplicationRecord
     confirmation_sent_at.present? && Time.current < confirmation_sent_at + CONFIRMATION_PERIOD
   end
 
+  def self.authenticate_by_email(email, password)
+    user = find_by(email: normalize_email(email))
+    authenticated = user&.authenticate(password)
+    return authenticated if authenticated
+
+    # 存在しないメールでもパスワード検証と同じ時間をかける。
+    new(password: password) unless user
+    nil
+  end
+
+  def self.normalize_email(email)
+    email.to_s.strip.downcase.presence
+  end
+
+  def confirmed?
+    confirmed_at.present?
+  end
+
   private
 
   def normalize_identity
-    self.email = email.to_s.strip.downcase.presence
+    self.email = self.class.normalize_email(email)
     self.university_domain = self.class.university_domain_for(email)
   end
 

@@ -144,4 +144,49 @@ class UserTest < ActiveSupport::TestCase
     assert_nil User.confirm_by_token("not-the-token")
     assert_nil user.reload.confirmed_at
   end
+
+  test "authenticates a password against the normalized email" do
+    user = User.create!(email: "student@u-tokyo.ac.jp", password: "password", confirmed_at: Time.current)
+
+    assert_equal user, User.authenticate_by_email(" Student@U-Tokyo.ac.jp ", "password")
+    assert_nil User.authenticate_by_email("student@u-tokyo.ac.jp", "wrong")
+    assert_nil User.authenticate_by_email("missing@u-tokyo.ac.jp", "password")
+  end
+
+  test "password match still finds an unconfirmed user" do
+    user = User.create!(email: "student@u-tokyo.ac.jp", password: "password")
+
+    found = User.authenticate_by_email("student@u-tokyo.ac.jp", "password")
+
+    assert_equal user, found
+    assert_not found.confirmed?
+  end
+
+  test "resolves a login token within 7 days" do
+    user = User.create!(email: "student@u-tokyo.ac.jp", password: "password", confirmed_at: Time.current)
+    token = user.generate_token_for(:login)
+
+    travel User::LOGIN_PERIOD - 1.second do
+      assert_equal user, User.find_by_token_for(:login, token)
+    end
+  end
+
+  test "rejects a login token once 7 days have passed" do
+    user = User.create!(email: "student@u-tokyo.ac.jp", password: "password", confirmed_at: Time.current)
+    token = user.generate_token_for(:login)
+
+    travel User::LOGIN_PERIOD + 1.second do
+      assert_nil User.find_by_token_for(:login, token)
+    end
+  end
+
+  test "rejects a login token after the password changes" do
+    user = User.create!(email: "student@u-tokyo.ac.jp", password: "password", confirmed_at: Time.current)
+    token = user.generate_token_for(:login)
+
+    user.update!(password: "new-password")
+
+    assert_nil User.find_by_token_for(:login, token)
+    assert_equal user, User.find_by_token_for(:login, user.generate_token_for(:login))
+  end
 end
