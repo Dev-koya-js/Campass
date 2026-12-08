@@ -14,6 +14,8 @@ class User < ApplicationRecord
     ynu.jp
   ].freeze
 
+  CONFIRMATION_PERIOD = 24.hours
+
   has_secure_password
 
   before_validation :normalize_identity
@@ -35,6 +37,25 @@ class User < ApplicationRecord
     else
       EXCEPTION_DOMAINS.find { |exception| domain == exception || domain.end_with?(".#{exception}") }
     end
+  end
+
+  def issue_confirmation_token
+    self.confirmation_token = SecureRandom.urlsafe_base64(32)
+    self.confirmation_sent_at = Time.current
+  end
+
+  def self.confirm_by_token(token)
+    return if token.blank?
+
+    user = find_by(confirmation_token: token)
+    return unless user&.confirmation_active?
+
+    user.update!(confirmed_at: Time.current, confirmation_token: nil)
+    user
+  end
+
+  def confirmation_active?
+    confirmation_sent_at.present? && Time.current < confirmation_sent_at + CONFIRMATION_PERIOD
   end
 
   private

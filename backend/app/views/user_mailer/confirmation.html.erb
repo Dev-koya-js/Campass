@@ -1,0 +1,5 @@
+<p>Confirm your email address for Campass.</p>
+
+<p><%= link_to "Confirm your email", confirmation_url(token: @user.confirmation_token) %></p>
+
+<p>This link expires 24 hours after it was sent.</p>
