@@ -43,7 +43,7 @@ class ConfirmationsControllerTest < ActionDispatch::IntegrationTest
 
   def registered_user
     post users_path, params: {
-      user: { email: "student@keio.jp", password: "password" }
+      user: { email: "student@keio.jp", password: "password", password_confirmation: "password" }
     }, as: :json
 
     User.find_by!(email: "student@keio.jp")
