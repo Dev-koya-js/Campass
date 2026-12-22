@@ -11,12 +11,26 @@ class ListingsController < ApplicationController
     render json: listings.map { |listing| listing_json(listing) }
   end
 
+  def create
+    listing = current_user.listings.new(listing_params)
+
+    if listing.save
+      render json: listing_json(listing), status: :created
+    else
+      render json: { errors: listing.errors.messages }, status: :unprocessable_entity
+    end
+  end
+
   private
 
   def require_login
     return if current_user
 
     render json: { errors: { token: [ "is invalid or has expired" ] } }, status: :unauthorized
+  end
+
+  def listing_params
+    params.require(:listing).permit(:title, :course_name, :condition, :compensation, :price_yen)
   end
 
   def listing_json(listing)

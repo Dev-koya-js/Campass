@@ -28,6 +28,60 @@ class ListingsControllerTest < ActionDispatch::IntegrationTest
     assert_equal [ "is invalid or has expired" ], response.parsed_body.dig("errors", "token")
   end
 
+  test "creates a listing for the logged-in user" do
+    user = confirmed_user("tokyo@u-tokyo.ac.jp")
+
+    assert_difference -> { user.listings.count }, 1 do
+      post listings_path, params: {
+        listing: {
+          title: "線形代数入門",
+          course_name: "線形代数",
+          condition: "書き込みなし",
+          compensation: "現金",
+          price_yen: 1500
+        }
+      }, headers: auth_header(user), as: :json
+    end
+
+    assert_response :created
+    assert_equal "線形代数入門", response.parsed_body["title"]
+    assert_equal 1500, response.parsed_body["price_yen"]
+    assert_equal user.id, Listing.find(response.parsed_body["id"]).user_id
+  end
+
+  test "rejects a cash listing without a price" do
+    user = confirmed_user("tokyo@u-tokyo.ac.jp")
+
+    assert_no_difference -> { Listing.count } do
+      post listings_path, params: {
+        listing: {
+          title: "線形代数入門",
+          course_name: "線形代数",
+          condition: "書き込みなし",
+          compensation: "現金"
+        }
+      }, headers: auth_header(user), as: :json
+    end
+
+    assert_response :unprocessable_entity
+    assert_includes response.parsed_body.dig("errors", "price_yen"), "is not a number"
+  end
+
+  test "rejects a missing token on create" do
+    assert_no_difference -> { Listing.count } do
+      post listings_path, params: {
+        listing: {
+          title: "線形代数入門",
+          course_name: "線形代数",
+          condition: "書き込みなし",
+          compensation: "無料"
+        }
+      }, as: :json
+    end
+
+    assert_response :unauthorized
+  end
+
   private
 
   def confirmed_user(email)
