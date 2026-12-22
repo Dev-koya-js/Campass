@@ -18,6 +18,7 @@ class User < ApplicationRecord
   LOGIN_PERIOD = 7.days
 
   has_secure_password
+  has_many :listings, dependent: :destroy
 
   generates_token_for :login, expires_in: LOGIN_PERIOD do
     password_digest&.last(10)

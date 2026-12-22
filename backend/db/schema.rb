@@ -10,9 +10,21 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_24_155600) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_153000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "listings", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "title", null: false
+    t.string "course_name", null: false
+    t.string "condition", null: false
+    t.string "compensation", null: false
+    t.integer "price_yen"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_listings_on_user_id"
+  end
 
   create_table "users", force: :cascade do |t|
     t.string "email", null: false
@@ -27,4 +39,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_155600) do
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["university_domain"], name: "index_users_on_university_domain"
   end
+
+  add_foreign_key "listings", "users"
 end
