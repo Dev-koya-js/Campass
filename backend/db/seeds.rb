@@ -20,7 +20,7 @@ if Rails.env.development?
 
   [
     [ tokyo, "線形代数入門", "線形代数", "書き込みなし", "現金", 1500 ],
-    [ tokyo, "ミクロ経済学", "経済学", "書き込みあり", "ジュース1本", nil ],
+    [ tokyo, "ミクロ経済学", "経済学", "書き込みあり", "ジュース", nil ],
     [ tohoku, "プログラミング基礎", "情報科学", "傷や汚れあり", "無料", nil ]
   ].each do |user, title, course_name, condition, compensation, price_yen|
     listing = user.listings.find_or_initialize_by(title: title)

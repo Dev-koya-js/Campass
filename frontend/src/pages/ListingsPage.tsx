@@ -74,5 +74,8 @@ function compensationLabel(listing: Listing) {
   if (listing.compensation === "現金" && listing.price_yen !== null) {
     return `現金 ${listing.price_yen.toLocaleString("ja-JP")}円`
   }
+  if (listing.compensation === "その他" && listing.compensation_note) {
+    return `その他（${listing.compensation_note}）`
+  }
   return listing.compensation
 }

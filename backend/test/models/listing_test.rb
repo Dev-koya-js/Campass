@@ -23,6 +23,25 @@ class ListingTest < ActiveSupport::TestCase
     assert_nil listing.price_yen
   end
 
+  test "accepts cafeteria and juice without a quantity" do
+    listing = build_listing(compensation: "学食")
+
+    assert listing.valid?
+
+    listing.compensation = "ジュース"
+    assert listing.valid?
+  end
+
+  test "requires a note when the compensation is other" do
+    listing = build_listing(compensation: "その他", compensation_note: "")
+
+    assert_not listing.valid?
+    assert_includes listing.errors[:compensation_note], "can't be blank"
+
+    listing.compensation_note = "ノート1冊"
+    assert listing.valid?
+  end
+
   test "rejects an unknown condition" do
     listing = build_listing(condition: "不明")
 
@@ -42,6 +61,7 @@ class ListingTest < ActiveSupport::TestCase
         course_name: "線形代数",
         condition: "書き込みなし",
         compensation: "無料",
+        compensation_note: nil,
         price_yen: nil
       }.merge(attributes)
     )

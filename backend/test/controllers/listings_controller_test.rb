@@ -49,6 +49,24 @@ class ListingsControllerTest < ActionDispatch::IntegrationTest
     assert_equal user.id, Listing.find(response.parsed_body["id"]).user_id
   end
 
+  test "creates a listing whose compensation is other" do
+    user = confirmed_user("tokyo@u-tokyo.ac.jp")
+
+    post listings_path, params: {
+      listing: {
+        title: "線形代数入門",
+        course_name: "線形代数",
+        condition: "書き込みなし",
+        compensation: "その他",
+        compensation_note: "ノート1冊"
+      }
+    }, headers: auth_header(user), as: :json
+
+    assert_response :created
+    assert_equal "その他", response.parsed_body["compensation"]
+    assert_equal "ノート1冊", response.parsed_body["compensation_note"]
+  end
+
   test "rejects a cash listing without a price" do
     user = confirmed_user("tokyo@u-tokyo.ac.jp")
 

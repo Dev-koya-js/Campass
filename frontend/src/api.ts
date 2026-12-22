@@ -58,6 +58,7 @@ export type Listing = {
   course_name: string
   condition: string
   compensation: string
+  compensation_note: string | null
   price_yen: number | null
 }
 
@@ -66,6 +67,7 @@ export type ListingInput = {
   course_name: string
   condition: string
   compensation: string
+  compensation_note: string | null
   price_yen: number | null
 }
 
@@ -96,6 +98,7 @@ const VALIDATION_COPY: Record<string, string> = {
   "course_name can't be blank": "講義名を入力してください。",
   "condition is not included in the list": "状態を選んでください。",
   "compensation is not included in the list": "対価を選んでください。",
+  "compensation_note can't be blank": "その他の内容を入力してください。",
   "price_yen is not a number": "金額を入力してください。",
   "price_yen must be greater than 0": "金額は1円以上にしてください。",
 }

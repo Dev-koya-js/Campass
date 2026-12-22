@@ -7,7 +7,7 @@ import AppLayout from "../components/AppLayout.tsx"
 import { clearToken, readToken } from "../session.ts"
 
 const CONDITIONS = ["書き込みなし", "書き込みあり", "傷や汚れあり"]
-const COMPENSATIONS = ["現金", "無料", "学食1食", "ジュース1本"]
+const COMPENSATIONS = ["現金", "無料", "学食", "ジュース", "その他"]
 
 export default function NewListingPage() {
   const navigate = useNavigate()
@@ -17,6 +17,7 @@ export default function NewListingPage() {
   const [condition, setCondition] = useState(CONDITIONS[0])
   const [compensation, setCompensation] = useState(COMPENSATIONS[1])
   const [priceYen, setPriceYen] = useState("")
+  const [compensationNote, setCompensationNote] = useState("")
   const [messages, setMessages] = useState<string[]>([])
   const [pending, setPending] = useState(false)
 
@@ -33,6 +34,7 @@ export default function NewListingPage() {
         course_name: courseName,
         condition,
         compensation,
+        compensation_note: compensation === "その他" ? compensationNote : null,
         price_yen: compensation === "現金" ? Number(priceYen) : null,
       })
       navigate("/")
@@ -95,6 +97,16 @@ export default function NewListingPage() {
                 step="1"
                 value={priceYen}
                 onChange={(event) => setPriceYen(event.target.value)}
+                required
+              />
+            </label>
+          )}
+          {compensation === "その他" && (
+            <label>
+              その他の内容
+              <input
+                value={compensationNote}
+                onChange={(event) => setCompensationNote(event.target.value)}
                 required
               />
             </label>
