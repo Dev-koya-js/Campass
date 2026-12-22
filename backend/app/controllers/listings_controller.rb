@@ -30,7 +30,7 @@ class ListingsController < ApplicationController
   end
 
   def listing_params
-    params.require(:listing).permit(:title, :course_name, :condition, :compensation, :price_yen, :compensation_note)
+    params.require(:listing).permit(:title, :course_name, :condition, :compensation, :price_yen, :compensation_note, :note)
   end
 
   def listing_json(listing)
@@ -41,6 +41,7 @@ class ListingsController < ApplicationController
       condition: listing.condition,
       compensation: listing.compensation,
       compensation_note: listing.compensation_note,
+      note: listing.note,
       price_yen: listing.price_yen
     }
   end

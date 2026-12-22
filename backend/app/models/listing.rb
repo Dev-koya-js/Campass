@@ -9,8 +9,10 @@ class Listing < ApplicationRecord
   belongs_to :user
 
   before_validation :clear_unused_compensation_details
+  before_validation :normalize_note
 
   validates :title, :course_name, presence: true
+  validates :note, length: { maximum: 1000 }
   validates :condition, inclusion: { in: CONDITIONS }
   validates :compensation, inclusion: { in: COMPENSATIONS }
   validates :price_yen, numericality: { only_integer: true, greater_than: 0 }, if: :cash?
@@ -30,5 +32,9 @@ class Listing < ApplicationRecord
     self.price_yen = nil unless cash?
     self.compensation_note = compensation_note.to_s.strip.presence
     self.compensation_note = nil unless other?
+  end
+
+  def normalize_note
+    self.note = note.to_s.strip.presence
   end
 end

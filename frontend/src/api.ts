@@ -59,6 +59,7 @@ export type Listing = {
   condition: string
   compensation: string
   compensation_note: string | null
+  note: string | null
   price_yen: number | null
 }
 
@@ -68,6 +69,7 @@ export type ListingInput = {
   condition: string
   compensation: string
   compensation_note: string | null
+  note: string | null
   price_yen: number | null
 }
 
@@ -99,6 +101,7 @@ const VALIDATION_COPY: Record<string, string> = {
   "condition is not included in the list": "状態を選んでください。",
   "compensation is not included in the list": "対価を選んでください。",
   "compensation_note can't be blank": "その他の内容を入力してください。",
+  "note is too long (maximum is 1000 characters)": "補足は1000文字以内にしてください。",
   "price_yen is not a number": "金額を入力してください。",
   "price_yen must be greater than 0": "金額は1円以上にしてください。",
 }

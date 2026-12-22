@@ -267,8 +267,13 @@ p.errors {
 
 .listing-course,
 .listing-meta,
+.listing-note,
 .empty {
   margin: 6px 0 0;
+}
+
+.listing-note {
+  white-space: pre-wrap;
 }
 
 .listing-meta {
@@ -300,7 +305,8 @@ p.errors {
 }
 
 .listing-form-page input,
-.listing-form-page select {
+.listing-form-page select,
+.listing-form-page textarea {
   width: 100%;
   box-sizing: border-box;
   font: inherit;
@@ -312,8 +318,14 @@ p.errors {
   background: #fff;
 }
 
+.listing-form-page textarea {
+  resize: vertical;
+  min-height: 6.5rem;
+}
+
 .listing-form-page input:focus,
-.listing-form-page select:focus {
+.listing-form-page select:focus,
+.listing-form-page textarea:focus {
   outline: 2px solid color-mix(in srgb, var(--accent) 35%, white);
   border-color: var(--accent);
 }

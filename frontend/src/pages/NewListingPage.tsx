@@ -18,6 +18,7 @@ export default function NewListingPage() {
   const [compensation, setCompensation] = useState(COMPENSATIONS[1])
   const [priceYen, setPriceYen] = useState("")
   const [compensationNote, setCompensationNote] = useState("")
+  const [note, setNote] = useState("")
   const [messages, setMessages] = useState<string[]>([])
   const [pending, setPending] = useState(false)
 
@@ -35,6 +36,7 @@ export default function NewListingPage() {
         condition,
         compensation,
         compensation_note: compensation === "その他" ? compensationNote : null,
+        note: note.trim() || null,
         price_yen: compensation === "現金" ? Number(priceYen) : null,
       })
       navigate("/")
@@ -111,6 +113,16 @@ export default function NewListingPage() {
               />
             </label>
           )}
+          <label>
+            補足
+            <textarea
+              value={note}
+              onChange={(event) => setNote(event.target.value)}
+              maxLength={1000}
+              rows={4}
+              placeholder="受け渡し場所や、本の状態の補足など"
+            />
+          </label>
           <button type="submit" className="primary" disabled={pending}>
             出品する
           </button>

@@ -38,7 +38,8 @@ class ListingsControllerTest < ActionDispatch::IntegrationTest
           course_name: "線形代数",
           condition: "書き込みなし",
           compensation: "現金",
-          price_yen: 1500
+          price_yen: 1500,
+          note: "受け渡しは図書館前でお願いします。"
         }
       }, headers: auth_header(user), as: :json
     end
@@ -46,6 +47,7 @@ class ListingsControllerTest < ActionDispatch::IntegrationTest
     assert_response :created
     assert_equal "線形代数入門", response.parsed_body["title"]
     assert_equal 1500, response.parsed_body["price_yen"]
+    assert_equal "受け渡しは図書館前でお願いします。", response.parsed_body["note"]
     assert_equal user.id, Listing.find(response.parsed_body["id"]).user_id
   end
 

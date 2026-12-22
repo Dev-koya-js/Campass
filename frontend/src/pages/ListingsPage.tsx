@@ -60,6 +60,7 @@ export default function ListingsPage() {
                   <span>{listing.condition}</span>
                   <span>{compensationLabel(listing)}</span>
                 </p>
+                {listing.note && <p className="listing-note">{listing.note}</p>}
               </li>
             ))}
           </ul>
