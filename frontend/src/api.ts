@@ -52,6 +52,37 @@ export function fetchMe(token: string) {
   })
 }
 
+export type Listing = {
+  id: number
+  title: string
+  course_name: string
+  condition: string
+  compensation: string
+  price_yen: number | null
+}
+
+export type ListingInput = {
+  title: string
+  course_name: string
+  condition: string
+  compensation: string
+  price_yen: number | null
+}
+
+export function fetchListings(token: string) {
+  return request<Listing[]>("/listings", {
+    headers: { Authorization: `Bearer ${token}` },
+  })
+}
+
+export function createListing(token: string, listing: ListingInput) {
+  return request<Listing>("/listings", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ listing }),
+  })
+}
+
 const VALIDATION_COPY: Record<string, string> = {
   "email must be a university email address": "大学のメールアドレスを入力してください。",
   "email has already been taken": "このメールアドレスはすでに登録されています。",
@@ -61,6 +92,12 @@ const VALIDATION_COPY: Record<string, string> = {
   "password is too long": "パスワードが長すぎます。",
   "password_confirmation can't be blank": "確認用のパスワードを入力してください。",
   "password_confirmation doesn't match Password": "パスワードが一致しません。",
+  "title can't be blank": "書名を入力してください。",
+  "course_name can't be blank": "講義名を入力してください。",
+  "condition is not included in the list": "状態を選んでください。",
+  "compensation is not included in the list": "対価を選んでください。",
+  "price_yen is not a number": "金額を入力してください。",
+  "price_yen must be greater than 0": "金額は1円以上にしてください。",
 }
 
 export function errorMessages(error: ApiError): string[] {
