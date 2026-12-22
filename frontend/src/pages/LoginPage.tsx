@@ -1,7 +1,10 @@
 import { useState } from "react"
 import type { FormEvent } from "react"
+import { CircleAlert, LogIn, Mail } from "lucide-react"
 import { Link, useNavigate } from "react-router"
 import { ApiError, createSession } from "../api.ts"
+import AuthLayout from "../components/AuthLayout.tsx"
+import PasswordField from "../components/PasswordField.tsx"
 import { saveToken } from "../session.ts"
 
 export default function LoginPage() {
@@ -34,12 +37,14 @@ export default function LoginPage() {
   }
 
   return (
-    <section className="card">
-      <h1>ログイン</h1>
+    <AuthLayout title="ログイン">
       <p className="lead">確認済みの大学メールアドレスで入ります。</p>
       <form onSubmit={onSubmit}>
         <label>
-          メールアドレス
+          <span className="field-label">
+            <Mail size={16} aria-hidden="true" />
+            メールアドレス
+          </span>
           <input
             type="email"
             autoComplete="email"
@@ -48,28 +53,26 @@ export default function LoginPage() {
             required
           />
         </label>
-        <label>
-          パスワード
-          <input
-            type="password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            required
-          />
-        </label>
-        <button type="submit" disabled={pending}>
+        <PasswordField
+          label="パスワード"
+          autoComplete="current-password"
+          value={password}
+          onChange={setPassword}
+        />
+        <button type="submit" className="primary" disabled={pending}>
+          <LogIn size={18} aria-hidden="true" />
           ログイン
         </button>
       </form>
       {message && (
         <p className="errors" role="alert">
+          <CircleAlert size={16} aria-hidden="true" />
           {message}
         </p>
       )}
       <p className="switch">
         初めての人は <Link to="/register">新規登録</Link>
       </p>
-    </section>
+    </AuthLayout>
   )
 }

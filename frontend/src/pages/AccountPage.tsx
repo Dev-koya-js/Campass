@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react"
+import { LogOut, Mail } from "lucide-react"
 import { Navigate, useNavigate } from "react-router"
 import { fetchMe } from "../api.ts"
+import AuthLayout from "../components/AuthLayout.tsx"
 import { clearToken, readToken } from "../session.ts"
 
 export default function AccountPage() {
@@ -35,16 +37,19 @@ export default function AccountPage() {
   }
 
   return (
-    <section className="card">
-      <h1>Campass</h1>
+    <AuthLayout title="アカウント">
       {email ? (
-        <p className="lead">{email}</p>
+        <p className="lead account-email">
+          <Mail size={18} aria-hidden="true" />
+          {email}
+        </p>
       ) : (
         <p className="lead">読み込み中です。</p>
       )}
-      <button type="button" onClick={logout}>
+      <button type="button" className="primary" onClick={logout}>
+        <LogOut size={18} aria-hidden="true" />
         ログアウト
       </button>
-    </section>
+    </AuthLayout>
   )
 }
